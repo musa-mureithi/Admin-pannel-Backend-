@@ -167,7 +167,7 @@ export const deleteUser = async (id, adminId) => {
 };
 
 // Assign role to user
-export const assignRole = async (userId, roleId) => {
+export const assignUserRole =  async(userId, roleId) => {
     return await prisma.userRole.create({
         data: {
             userId,

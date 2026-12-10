@@ -153,7 +153,7 @@ export const deleteUser = async (req, res) => {
 };
 
 // POST /admin/users/:id/roles
-export const assignRole = async (req, res) => {
+export const assignUserRole = async (req, res) => {
     try {
         const userId = Number(req.params.id);
         const { roleId } = req.validatedBody;
@@ -162,7 +162,7 @@ export const assignRole = async (req, res) => {
             return res.status(400).json({ err: "Invalid user ID" });
         }
 
-        const result = await userService.assignRole(userId, roleId);
+        const result = await userService.assignUserRole(userId, roleId);
 
         return res.status(200).json({
             message: "Role assigned successfully",

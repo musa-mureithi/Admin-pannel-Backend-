@@ -2,7 +2,7 @@ import express from "express";
 
 import authMiddleware from "../middleware/authMiddleware.js";
 import { requirePermission } from "../middleware/requirePermission.js";
-import {createUserSchema, assignUserPermissionSchema}  from "../schemas/authSchema.js";
+import {createUserSchema, assignUserPermissionSchema, assignUserRoleSchema}  from "../schemas/authSchema.js";
 import validate from "../middleware/validate.js";
 
 // User controllers
@@ -12,7 +12,7 @@ import {
     createUser,
     updateUser,
     deleteUser,
-    assignRole,
+    assignUserRole,
     removeRole,
     assignUserPermission,
     getUserPermissions,
@@ -50,7 +50,7 @@ router.post("/users", authMiddleware, requirePermission("users.create"), validat
 router.patch("/users/:id", authMiddleware, requirePermission("users.update"), updateUser);
 router.delete("/users/:id", authMiddleware, requirePermission("users.delete"), deleteUser);
 
-router.post("/users/:id/roles", authMiddleware, requirePermission("users.assign_role"), assignRole);
+router.post("/users/:id/roles", authMiddleware, requirePermission("users.assign_role"),validate(assignUserRoleSchema), assignUserRole);
 router.delete("/users/:id/roles/:roleId", authMiddleware, requirePermission("users.remove_role"), removeRole);
 
 // ROLE ROUTES
@@ -59,6 +59,7 @@ router.get("/roles/:id", authMiddleware, requirePermission("roles.read"), getRol
 router.post("/roles", authMiddleware, requirePermission("roles.create"), createRole);
 router.patch("/roles/:id", authMiddleware, requirePermission("roles.update"), updateRole);
 router.delete("/roles/:id", authMiddleware, requirePermission("roles.delete"), deleteRole);
+
 
 router.post("/roles/:id/permissions", authMiddleware, requirePermission("roles.assign_permission"), assignPermission);
 router.delete("/roles/:id/permissions/:permissionId", authMiddleware, requirePermission("roles.remove_permission"), removePermission);

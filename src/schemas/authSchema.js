@@ -31,7 +31,11 @@ export const createUserSchema = z.object({
     .regex(/[0-9]/, {message: "Password must contain at least one number"})
     .regex(/[^A-Za-z0-9]/, {message: "Password must contain at least one special character"}),
 });
-// Still Dashboard permission verification
+// ASSIGNING ROLES AND PERMISSIONS SCHEMAS
+
+export const assignUserRoleSchema = z.object({
+    roleId: z.coerce.number().int().positive()
+});
 
 export const assignUserPermissionSchema = z.object({
     permissionId: z.coerce.number().int().positive()
